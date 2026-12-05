@@ -82,7 +82,7 @@ npm run build      # production build
 
 ## Measured scale proof
 
-From `benchmarks/latest.json` on the recorded host (Node 24, Windows, 24 logical CPUs):
+From `src/benchmarks/latest.json` on the recorded host (Node 24, Windows, 24 logical CPUs):
 
 | Metric | Result |
 |---|---|
@@ -240,7 +240,7 @@ The console is a Next.js 15 App Router app. The engine is plain TypeScript with 
 
 ## Limitations
 
-- The semantic tier is optional and not calibrated here. It is quote-grounded and fail-closed, but its recall on unseen language is not claimed. The deterministic floor's known misses are visible in `benchmarks/adversarial.json`.
+- The semantic tier is optional and not calibrated here. It is quote-grounded and fail-closed, but its recall on unseen language is not claimed. The deterministic floor's known misses are visible in `src/benchmarks/adversarial.json`.
 - The 100k benchmark is synthetic and seeded. It proves engine throughput and invariants, not production traffic shape.
 - The file store is a pilot control plane. Production needs Postgres for state and an append-only/columnar store for evidence.
 - Citations are category references, not legal advice. Verify against primary sources before deployment.
