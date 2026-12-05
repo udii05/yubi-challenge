@@ -60,7 +60,7 @@ All commands run from `src/`.
 
 - `npm ci` on a clean lockfile.
 - `npm run typecheck`.
-- `npm test` — 80 tests across unit, invariant, adversarial and load suites.
+- `npm test` — 84 tests across unit, invariant, adversarial and load suites.
 - `npm run build` — production Next.js build.
 - `npm run bench -- --count 100000` — 100k calls, 0 invariant failures.
 - `npm run redteam` — 17/19 cases as expected, 2 documented limitations.

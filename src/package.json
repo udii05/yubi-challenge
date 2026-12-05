@@ -18,7 +18,7 @@
     "redteam": "tsx cli/redteam.ts",
     "generate": "tsx cli/generate.ts",
     "audit": "tsx cli/audit.ts",
-    "verify": "npm run typecheck && npm test && npm run build"
+    "verify": "npm run typecheck && npm test && npm run build && npm run bench -- --count 100000 && npm run redteam"
   },
   "dependencies": {
     "clsx": "2.1.1",

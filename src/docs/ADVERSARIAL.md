@@ -32,6 +32,10 @@ Both stay in the suite. Removing them would make the calibration dishonest.
 
 Obfuscation results: zero-width, full-width NFKC and punctuation-separated inputs are all exercised. Zero-width and full-width are caught; punctuation separation is caught in the current case through the co-occurring `bhej denge` phrase, not through the term itself.
 
+## Generated mutations
+
+`tests/adversarial/mutations.test.ts` generates out-of-sample mutations with fast-check: zero-width insertion at every position, full-width substitution, mixed case, whitespace and punctuation boundaries. The deterministic scanner must still detect every generated threat. This is the difference between a fixed lookup table and a policy matcher that folds Unicode and token boundaries.
+
 ## Adding a case
 
 Add an entry to `ADVERSARIAL_CASES` in `src/core/corpus/adversarial.ts`:

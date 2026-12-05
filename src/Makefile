@@ -28,12 +28,13 @@ redteam:
 	npm run redteam
 
 verify:
-	npm run typecheck && npm test && npm run build
+	npm run verify
 
-run: demo
+run:
+	bash run.sh
 
 docker:
-	docker build -t pramaan-2.0 .
+	docker build -t pramaan-2.0 ..
 
 docker-ui: docker
 	docker run --rm -p 3000:3000 pramaan-2.0 npm start

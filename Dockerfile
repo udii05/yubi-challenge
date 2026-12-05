@@ -1,17 +1,34 @@
 # syntax=docker/dockerfile:1
 
-FROM node:24.13.0-bookworm-slim AS deps
+FROM node:24.13.0-bookworm-slim@sha256:4660b1ca8b28d6d1906fd644abe34b2ed81d15434d26d845ef0aced307cf4b6f AS deps
 WORKDIR /app
 COPY src/package.json src/package-lock.json src/.npmrc ./
 RUN npm ci --no-audit --no-fund
 
-FROM node:24.13.0-bookworm-slim AS builder
+# Fast one-command target: the deterministic engine + CLI, no Next.js build.
+# `bash src/run.sh` builds this target and runs the end-to-end sample demo.
+# This target installs only the pinned demo runtime (tsx + zod), not the UI tree.
+FROM node:24.13.0-bookworm-slim@sha256:4660b1ca8b28d6d1906fd644abe34b2ed81d15434d26d845ef0aced307cf4b6f AS demo-deps
+WORKDIR /app
+COPY src/demo-package.json ./package.json
+COPY src/demo-package-lock.json ./package-lock.json
+COPY src/.npmrc ./
+RUN npm ci --no-audit --no-fund
+
+FROM node:24.13.0-bookworm-slim@sha256:4660b1ca8b28d6d1906fd644abe34b2ed81d15434d26d845ef0aced307cf4b6f AS demo
+WORKDIR /app
+ENV NODE_ENV=production
+COPY --from=demo-deps /app/node_modules ./node_modules
+COPY src/ ./
+CMD ["npm", "run", "demo"]
+
+FROM node:24.13.0-bookworm-slim@sha256:4660b1ca8b28d6d1906fd644abe34b2ed81d15434d26d845ef0aced307cf4b6f AS builder
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY src/ ./
 RUN npm run build
 
-FROM node:24.13.0-bookworm-slim AS runner
+FROM node:24.13.0-bookworm-slim@sha256:4660b1ca8b28d6d1906fd644abe34b2ed81d15434d26d845ef0aced307cf4b6f AS runner
 WORKDIR /app
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
@@ -32,6 +49,6 @@ COPY --from=builder /app/package.json /app/package-lock.json /app/tsconfig.json 
 
 EXPOSE 3000
 
-# The default command is the one-command proof: sample audit + adversarial suite
-# + evidence chain. Run `docker run -p 3000:3000 <image> npm start` for the UI.
+# Production default: the demo. `docker run -p 3000:3000 <image> npm start`
+# serves the console from the same image.
 CMD ["npm", "run", "demo"]

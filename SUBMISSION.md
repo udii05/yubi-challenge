@@ -46,7 +46,7 @@ Node 24.13.0, Windows, 24 logical CPUs; 100,000 seeded calls, 587,025 turns, mix
 - 21.34 s audit, 4,685.19 calls/s, p50/p95/p99/p999 0.177/0.374/0.655/1.578 ms.
 - 52,252 findings (30,294 critical), 0 ungrounded, 0 invariant failures.
 
-100k/day is ~1.16 calls/s average, ~14/s at 4× peak; the floor runs ~4,000× the daily average on one node. 80 tests; adversarial 17/19 as expected, one documented false positive (reported speech) and one documented miss (implied threat).
+100k/day is ~1.16 calls/s average, ~14/s at 4× peak; the floor runs ~4,000× the daily average on one node. 84 tests; adversarial 17/19 as expected, one documented false positive (reported speech) and one documented miss (implied threat).
 
 ## 7. Trade-Off Analysis & Scalability Limits
 

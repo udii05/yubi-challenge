@@ -26,7 +26,7 @@ That project proved the *evidence* thesis. It did not prove *scale*, *generality
 | Semantics | LLM optional, per call | Risk-tiered semantic layer with a sampling budget; deterministic floor always runs | Auditing 100% of calls with an LLM is the cost/latency trap; we audit 100% deterministically and spend the model budget where risk is highest |
 | Correctness | Rule tests | Ten first-class invariants, property-based tests, runtime monitor, benchmark gate | The framework can prove its own safety claims, not just assert them |
 | Continuous audit | Post-call only | Streaming prefix auditor + live monitor; stream result == batch result | A safety breach should be visible on the turn, not after the campaign |
-| Adversarial | Curated lexicon | Hostile suite: negation, code-mixing, zero-width/NFKC, prompt injection, reported speech, known misses | Yubi can see the limits instead of discovering them in production |
+| Adversarial | Curated lexicon | Hostile suite + generated mutations: negation, code-mixing, zero-width/NFKC, prompt injection, reported speech, known misses | Yubi can see the limits instead of discovering them in production |
 | Evidence | Hash chain + sign | Policy/engine-pinned hashes, invariant summary, append-only log seam | A compliance officer can verify the artifact without trusting the vendor |
 | Delivery | Pilot repo | Docker, pinned lockfile, one-command demo, 800-word SUBMISSION | Meets the assignment's non-negotiable engineering mandates |
 
@@ -49,15 +49,29 @@ The product thesis for Yubi: **credit infrastructure runs on evidence.** A voice
 
 ## One-command proof
 
-From the repository root:
+From the repository root, one command builds the digest-pinned lightweight demo target and runs the end-to-end sample evaluation:
+
+```bash
+bash src/run.sh
+```
+
+Windows PowerShell equivalent:
+
+```powershell
+.\src\run.ps1
+```
+
+This is the single execution command required by the assignment. It builds and runs in under three minutes. The demo audits 10,000 synthetic calls, runs the adversarial suite, builds and verifies a signed evidence report, and prints the invariant posture.
+
+The fast target skips the Next.js production build; it is the same engine, policies and evidence chain. Build the full production image when you want the console:
 
 ```bash
 docker build -t pramaan-2.0 .
-docker run --rm pramaan-2.0                         # one-command demo
+docker run --rm pramaan-2.0                         # demo from the production image
 docker run --rm -p 3000:3000 pramaan-2.0 npm start  # console
 ```
 
-Or run the app directly from the app root:
+Direct app root:
 
 ```bash
 cd src
@@ -65,18 +79,16 @@ npm ci
 npm run demo
 ```
 
-`npm run demo` audits 10,000 synthetic calls, runs the adversarial suite, builds and verifies a signed evidence report, and prints the invariant posture. It finishes in seconds.
-
 ```bash
 cd src
 npm run dev        # console at http://localhost:3000
 npm run bench      # full 100,000-call proof -> benchmarks/latest.json
 npm run redteam    # adversarial suite -> benchmarks/adversarial.json
 npm test           # unit + invariant + adversarial + load suites
-npm run build      # production build
+npm run verify     # typecheck + 84 tests + build + 100k benchmark + red team
 ```
 
-`cd src && make run` is an alias for the demo. Every dependency is pinned in `src/package-lock.json`; `npm ci` is the only install path.
+`cd src && make run` is an alias for `run.sh`. Every dependency is pinned in `src/package-lock.json`; the Docker base image is pinned by digest; `npm ci` is the only install path.
 
 ---
 
@@ -180,6 +192,7 @@ Both packs carry clause references, citations, severity, kind and implementation
 | `GET` | `/api/v1/invariants` | Latest invariant matrix + runtime counts |
 | `GET` | `/api/v1/benchmark` | Latest 100k benchmark artifact |
 | `GET` | `/api/v1/policies` | List policy packs and controls |
+| `POST` | `/api/v1/policies` | Validate and compile a policy pack without restart |
 | `POST` | `/api/webhooks/bolna` | Bolna completed-execution adapter |
 | `POST` | `/api/gate` / `/api/call` | Pre-dial gate and dial |
 | `PATCH` | `/api/findings/:id` | Reviewer status |
@@ -251,4 +264,8 @@ The console is a Next.js 15 App Router app. The engine is plain TypeScript with 
 Problem 4 — AI Voice Agent Safety & Invariant Verification.
 Candidate: **Udita Chakraborty**, VIT Bhopal University, 23BAI10653.
 Repository: <https://github.com/udii05/yubi-challenge-pramaan>.
-The frozen commit SHA is recorded in `SUBMISSION.md` at submission time.
+The frozen commit SHA is recorded in `SUBMISSION.md`.
+
+## Freeze
+
+The `submission` tag points to the frozen commit. Do not push to `main` after 5:00 PM IST. Evaluation checks out the exact SHA submitted at the cutoff; the tag is the safe reference.

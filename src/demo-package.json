@@ -1,0 +1,11 @@
+﻿{
+  "name": "pramaan-demo",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Minimal runtime for the Pramaan 2.0 one-command demo target.",
+  "engines": { "node": ">=22.0.0 <25" },
+  "dependencies": {
+    "tsx": "4.23.15",
+    "zod": "3.25.76"
+  }
+}
