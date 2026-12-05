@@ -29,7 +29,12 @@ const tealScale = {
 };
 
 const config: Config = {
-  content: ["./src/**/*.{ts,tsx}"],
+  content: [
+    "./app/**/*.{ts,tsx}",
+    "./components/**/*.{ts,tsx}",
+    "./lib/**/*.{ts,tsx}",
+    "./core/**/*.{ts,tsx}",
+  ],
   theme: {
     extend: {
       colors: {

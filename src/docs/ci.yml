@@ -1,3 +1,6 @@
+# Optional CI recipe. The submission schema keeps the repository root limited
+# to README.md, SUBMISSION.md, Dockerfile, src/ and tests/. To enable this
+# workflow, copy it to `.github/workflows/ci.yml` in a fork or after submission.
 name: ci
 
 on:
@@ -9,6 +12,9 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: src
 
     steps:
       - uses: actions/checkout@v4
@@ -17,6 +23,7 @@ jobs:
         with:
           node-version: "24.13.0"
           cache: npm
+          cache-dependency-path: src/package-lock.json
 
       - name: Install (locked)
         run: npm ci

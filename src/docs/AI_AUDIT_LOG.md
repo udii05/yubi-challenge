@@ -56,6 +56,8 @@ The regression test `adv-fir-confirm` and the `compileTerms` word-boundary test 
 
 ## Verification performed
 
+All commands run from `src/`.
+
 - `npm ci` on a clean lockfile.
 - `npm run typecheck`.
 - `npm test` — 80 tests across unit, invariant, adversarial and load suites.

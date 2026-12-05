@@ -3,8 +3,8 @@ import path from "node:path";
 import type { Policy, PolicyPack, PolicyRule } from "../types";
 import { parsePolicyPack } from "./schema";
 
-import collectionsJson from "../../../policies/collections-in.json";
-import outboundSalesJson from "../../../policies/outbound-sales.json";
+import collectionsJson from "../../policies/collections-in.json";
+import outboundSalesJson from "../../policies/outbound-sales.json";
 
 const BUILT_IN: Record<string, unknown> = {
   "collections-in": collectionsJson,

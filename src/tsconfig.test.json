@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "types": ["node"],
+    "paths": {
+      "@/*": ["./*"],
+      "vitest": ["./node_modules/vitest/dist/index.d.ts"],
+      "fast-check": ["./node_modules/fast-check/lib/fast-check.d.ts"]
+    }
+  },
+  "include": ["../tests/**/*.ts"],
+  "exclude": ["node_modules"]
+}

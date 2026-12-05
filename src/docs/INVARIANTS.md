@@ -24,6 +24,7 @@ Pramaan 2.0 treats invariants as executable claims. A claim that is not tested i
 ## How to run
 
 ```bash
+cd src
 npm test
 npm run bench -- --count 100000
 npm run redteam

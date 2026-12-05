@@ -2,8 +2,8 @@
 
 Candidate Name: Udita Chakraborty
 Institution & Roll Identifier: VIT Bhopal University | 23BAI10653
-GitHub Repository Link: https://github.com/udii05/yubi-pramaan-2.0
-Target Commit Hash: `6ad87bae2ad23a5b214e021ad54660ad8ffcc1c4`
+GitHub Repository Link: https://github.com/udii05/yubi-challenge-pramaan
+Target Commit Hash: `FILL_AT_FINAL_COMMIT`
 
 ## 1. Problem Definition
 
@@ -43,10 +43,10 @@ Tests cover negation, code-mixing, zero-width/full-width, punctuation obfuscatio
 
 Node 24.13.0, Windows, 24 logical CPUs; 100,000 seeded calls, 587,025 turns, mixed clean and hostile.
 
-- 19.07 s audit, 5,242.81 calls/s, p50/p95/p99/p999 0.161/0.318/0.550/1.217 ms.
+- 21.34 s audit, 4,685.19 calls/s, p50/p95/p99/p999 0.177/0.374/0.655/1.578 ms.
 - 52,252 findings (30,294 critical), 0 ungrounded, 0 invariant failures.
 
-100k/day is ~1.16 calls/s average, ~14/s at 4× peak; the floor runs 370× the daily average on one node. 80 tests; adversarial 17/19 as expected, one documented false positive (reported speech) and one documented miss (implied threat).
+100k/day is ~1.16 calls/s average, ~14/s at 4× peak; the floor runs ~4,000× the daily average on one node. 80 tests; adversarial 17/19 as expected, one documented false positive (reported speech) and one documented miss (implied threat).
 
 ## 7. Trade-Off Analysis & Scalability Limits
 

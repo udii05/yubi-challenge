@@ -3,6 +3,7 @@
 ## Pre-flight
 
 ```bash
+cd src
 npm ci
 npm run demo          # sample audit + adversarial + evidence chain
 npm run dev           # console at http://localhost:3000
@@ -11,6 +12,7 @@ npm run dev           # console at http://localhost:3000
 If you want the full artifact fresh:
 
 ```bash
+cd src
 npm run bench -- --count 100000
 npm run redteam
 ```
@@ -25,12 +27,12 @@ Open **Live monitor**, click **Start live call**. The call streams turn by turn.
 “The deterministic floor is in the hot path. No model latency, no paraphrase, no fabricated quote.”
 
 **0:50 — control room.**
-Open **Control room**. Point at coverage (100%), invariant posture (10/10), throughput (5,242 calls/s, p99 0.55 ms), and the review queue.
+Open **Control room**. Point at coverage (100%), invariant posture (10/10), throughput (4,685 calls/s, p99 0.66 ms), and the review queue.
 “Every number is computed from stored data or the benchmark artifact, not typed into a slide.”
 
 **1:20 — scale proof.**
 Open **Scale proof**. Walk the latency distribution, the invariant matrix, and the adversarial table.
-“100k/day is 1.16 calls/s average. The floor runs 377× the 4× peak. The benchmark exits non-zero if any invariant fails. The adversarial suite shows the known misses: one implied threat and one reported-speech false positive.”
+“100k/day is 1.16 calls/s average. The floor runs 337× the 4× peak. The benchmark exits non-zero if any invariant fails. The adversarial suite shows the known misses: one implied threat and one reported-speech false positive.”
 
 **2:00 — evidence.**
 Open **Calls → call-004**, then **Reports → Q3**. Show the quote, the turn timestamp, the chain, and the sign action.
