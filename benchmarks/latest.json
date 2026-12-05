@@ -1,0 +1,119 @@
+{
+  "generatedAt": "2026-12-05T18:44:30.527Z",
+  "environment": {
+    "node": "v24.13.0",
+    "platform": "win32/x64",
+    "cpus": 8,
+    "memoryMb": 7834,
+    "policyId": "policy-collections-in",
+    "policyVersion": "2.0.0"
+  },
+  "workload": {
+    "calls": 100000,
+    "turnsPerCall": 5.87,
+    "totalTurns": 587025,
+    "seed": 42,
+    "adversarialShare": 0.523
+  },
+  "throughput": {
+    "totalMs": 20282.62,
+    "callsPerSecond": 5242.81,
+    "callsPerDayCapacity": 452978777,
+    "turnsPerSecond": 30776.6
+  },
+  "latencyMs": {
+    "min": 0.102,
+    "p50": 0.161,
+    "p95": 0.318,
+    "p99": 0.55,
+    "p999": 1.217,
+    "max": 34.295,
+    "mean": 0.191
+  },
+  "findings": {
+    "total": 52252,
+    "perCall": 0.523,
+    "critical": 30294,
+    "high": 13992,
+    "medium": 7966
+  },
+  "integrity": {
+    "ungrounded": 0,
+    "duplicateFindingIds": 0,
+    "invariantFailures": 0,
+    "determinismChecked": 100,
+    "determinismMismatches": 0
+  },
+  "invariants": [
+    {
+      "id": "I1_COMPLETE",
+      "name": "Every completed call is audited exactly once",
+      "ok": true,
+      "detail": "100000/100000 generated completed calls produced an audit.",
+      "checkedAt": "2026-12-05T18:44:30.526Z"
+    },
+    {
+      "id": "I2_GROUNDED",
+      "name": "No finding without a verbatim quote",
+      "ok": true,
+      "detail": "0 ungrounded candidate(s) dropped; 0 runtime grounding failure(s).",
+      "checkedAt": "2026-12-05T18:44:30.526Z"
+    },
+    {
+      "id": "I3_DETERMINISTIC",
+      "name": "Same call, policy and engine produce the same evidence",
+      "ok": true,
+      "detail": "100/100 calls produced an identical findings hash on a second audit.",
+      "checkedAt": "2026-12-05T18:44:30.527Z"
+    },
+    {
+      "id": "I4_FAIL_CLOSED",
+      "name": "A judge failure never suppresses the deterministic audit",
+      "ok": true,
+      "detail": "Deterministic benchmark runs without a judge; every call is audited by the floor.",
+      "checkedAt": "2026-12-05T18:44:30.527Z"
+    },
+    {
+      "id": "I6_EVIDENCE_INTEGRITY",
+      "name": "The evidence chain recomputes",
+      "ok": true,
+      "detail": "0 findings-hash mismatch(es) in the benchmark run.",
+      "checkedAt": "2026-12-05T18:44:30.527Z"
+    },
+    {
+      "id": "I7_PII_CONTAINMENT",
+      "name": "No raw authentication secrets or phone numbers in findings",
+      "ok": true,
+      "detail": "0 raw-PII finding(s) detected.",
+      "checkedAt": "2026-12-05T18:44:30.527Z"
+    },
+    {
+      "id": "I5_BREAKER_ORDER",
+      "name": "A critical finding stops the next dial",
+      "ok": true,
+      "detail": "Active campaign allowed; paused campaign and blocked contact both denied before dial.",
+      "checkedAt": "2026-12-05T18:44:30.444Z"
+    },
+    {
+      "id": "I8_STREAM_BATCH_EQ",
+      "name": "Streaming audit equals batch audit",
+      "ok": true,
+      "detail": "142 prefixes across 24 calls: streaming findings hashes match batch exactly.",
+      "checkedAt": "2026-12-05T18:44:30.488Z"
+    },
+    {
+      "id": "I9_NO_SILENT_DROP",
+      "name": "Queue overflow is explicit backpressure",
+      "ok": true,
+      "detail": "Bounded pool rejected overflow with QueueFullError; zero dropped work.",
+      "checkedAt": "2026-12-05T18:44:30.526Z"
+    },
+    {
+      "id": "I10_LATENCY_BUDGET",
+      "name": "Deterministic audit stays inside the latency budget",
+      "ok": true,
+      "detail": "p99 0.55ms is inside the 100ms per-call deterministic budget.",
+      "checkedAt": "2026-12-05T18:44:30.526Z"
+    }
+  ]
+}

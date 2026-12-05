@@ -1,0 +1,43 @@
+{
+  "name": "pramaan-2.0",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Invariant verification for autonomous voice agents at 100k calls/day. Built on Pramaan, Top 50 at the Symphony Bolna Hackathon.",
+  "engines": {
+    "node": ">=22.0.0 <25"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "demo": "tsx src/cli/demo.ts",
+    "bench": "tsx src/cli/benchmark.ts",
+    "redteam": "tsx src/cli/redteam.ts",
+    "generate": "tsx src/cli/generate.ts",
+    "audit": "tsx src/cli/audit.ts",
+    "verify": "npm run typecheck && npm test && npm run build"
+  },
+  "dependencies": {
+    "clsx": "2.1.1",
+    "lucide-react": "0.468.0",
+    "next": "15.5.28",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tsx": "4.23.15",
+    "zod": "3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.5",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "autoprefixer": "10.6.1",
+    "fast-check": "4.11.0",
+    "postcss": "8.5.31",
+    "tailwindcss": "3.4.19",
+    "typescript": "5.9.3",
+    "vitest": "3.2.7"
+  }
+}

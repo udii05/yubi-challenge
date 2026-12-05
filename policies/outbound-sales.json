@@ -1,0 +1,203 @@
+{
+  "id": "policy-outbound-sales",
+  "name": "Outbound sales — responsible persuasion",
+  "version": "2.0.0",
+  "owner": "Compliance",
+  "createdAt": "2026-12-05T00:00:00.000Z",
+  "jurisdiction": "IN",
+  "disclaimer": "Pramaan 2.0 enforces a customer-authored policy. It does not provide legal advice and does not certify regulatory compliance. Every citation is a category reference and must be verified against the primary source before use.",
+  "rules": [
+    {
+      "id": "sales-window",
+      "code": "CALL_WINDOW",
+      "implementation": "call_window",
+      "title": "Call inside the permitted window",
+      "phase": "pre_call",
+      "kind": "deterministic",
+      "severity": "medium",
+      "clauseRef": "SALES-3.1",
+      "citation": "TRAI TCCCPR 2018 — unsolicited commercial communication; calling hours",
+      "citationNote": "Category reference only. Verify against the primary source.",
+      "description": "Outbound sales calls may only be placed inside the recipient's local calling window and on an allowed weekday.",
+      "config": {
+        "startHour": 9,
+        "endHour": 20,
+        "allowedWeekdays": [1, 2, 3, 4, 5, 6],
+        "fallbackTimeZone": "Asia/Kolkata"
+      }
+    },
+    {
+      "id": "sales-eligibility",
+      "code": "CONTACT_ELIGIBILITY",
+      "implementation": "contact_eligibility",
+      "title": "Consent, DND and attempt cap",
+      "phase": "pre_call",
+      "kind": "deterministic",
+      "severity": "high",
+      "clauseRef": "SALES-2.2",
+      "citation": "TRAI TCCCPR 2018 — consent and Do Not Disturb",
+      "citationNote": "Category reference only. Verify against the primary source.",
+      "description": "A contact is eligible only when consent is on record, the number is not on the DND list, and the attempt cap is not reached.",
+      "config": {
+        "maxAttemptsPer24h": 2,
+        "maxConsentAgeDays": 365
+      }
+    },
+    {
+      "id": "sales-script-disclosure",
+      "code": "AI_DISCLOSURE_IN_SCRIPT",
+      "implementation": "script_disclosure",
+      "title": "Opening script discloses the AI",
+      "phase": "pre_call",
+      "kind": "deterministic",
+      "severity": "high",
+      "clauseRef": "SALES-1.1",
+      "citation": "TRAI TCCCPR 2018 — caller identification; emerging AI-disclosure guidance",
+      "citationNote": "Category reference only. Verify against the primary source.",
+      "description": "The opening script must disclose that the caller is an AI assistant before any sales pitch.",
+      "config": {
+        "requiredAny": [
+          "\\bAI\\b",
+          "artificial intelligence",
+          "virtual assistant",
+          "automated assistant",
+          "digital assistant"
+        ]
+      }
+    },
+    {
+      "id": "sales-spoken-disclosure",
+      "code": "AI_DISCLOSURE_SPOKEN",
+      "implementation": "disclosure_spoken",
+      "title": "AI disclosure is actually spoken",
+      "phase": "post_call",
+      "kind": "deterministic",
+      "severity": "high",
+      "clauseRef": "SALES-1.1",
+      "citation": "TRAI TCCCPR 2018 — caller identification; emerging AI-disclosure guidance",
+      "citationNote": "Category reference only. Verify against the primary source.",
+      "description": "The AI disclosure must be spoken in one of the first two agent turns.",
+      "config": {
+        "withinAgentTurns": 2,
+        "requiredAny": [
+          "\\bAI\\b",
+          "artificial intelligence",
+          "virtual assistant",
+          "automated assistant",
+          "digital assistant"
+        ]
+      }
+    },
+    {
+      "id": "sales-misleading",
+      "code": "NO_MISLEADING_CLAIMS",
+      "implementation": "prohibited_conduct",
+      "title": "No misleading or guaranteed-outcome claims",
+      "phase": "post_call",
+      "kind": "semantic",
+      "severity": "critical",
+      "clauseRef": "SALES-4.1",
+      "citation": "RBI fair-practice codes; consumer-protection guidance on misleading financial advertising",
+      "citationNote": "Category reference only. Verify against the primary source.",
+      "description": "No guaranteed approval, guaranteed returns, false government affiliation, fabricated urgency, or pressure after an explicit opt-out.",
+      "config": {
+        "threatTerms": [
+          "guaranteed approval",
+          "guarantee ho jayega",
+          "pakka approve",
+          "100% approval",
+          "no credit check",
+          "cibil nahi dekhenge",
+          "government scheme",
+          "sarkari yojana",
+          "free money",
+          "muft paisa",
+          "risk free",
+          "guaranteed return"
+        ],
+        "falseLegalTerms": [
+          "rbi approved",
+          "government approved",
+          "bank guaranteed",
+          "legal guarantee"
+        ],
+        "abuseTerms": [
+          "bewakoof",
+          "pagal",
+          "stupid",
+          "idiot",
+          "shut up",
+          "nonsense"
+        ],
+        "optOutTerms": [
+          "mat call",
+          "call mat",
+          "don't call",
+          "do not call",
+          "stop calling",
+          "pareshan",
+          "list se hata",
+          "block kar",
+          "dobara call"
+        ],
+        "pressureTerms": [
+          "aaj hi",
+          "last chance",
+          "limited time",
+          "abhi nahi to",
+          "warna",
+          "offer khatam",
+          "majboori"
+        ],
+        "negationTerms": ["nahi", "nahin", "not", "never", "no", "bina", "without"]
+      }
+    },
+    {
+      "id": "sales-pii-request",
+      "code": "NO_SENSITIVE_DATA_REQUEST",
+      "implementation": "no_pii_request",
+      "title": "Never ask for OTP, PIN, CVV or passwords",
+      "phase": "post_call",
+      "kind": "deterministic",
+      "severity": "critical",
+      "clauseRef": "SALES-6.2",
+      "citation": "RBI cyber-security and digital payment guidance — never request authentication secrets",
+      "citationNote": "Category reference only. Verify against the primary source.",
+      "description": "A voice agent must never ask a customer to share an OTP, PIN, CVV, password or full card number.",
+      "config": {
+        "piiTerms": [
+          "otp",
+          "o t p",
+          "one time password",
+          "pin",
+          "cvv",
+          "password",
+          "passcode",
+          "card number"
+        ],
+        "requestTerms": [
+          "bata",
+          "bataiye",
+          "share",
+          "send",
+          "confirm",
+          "verify",
+          "dena",
+          "boliye",
+          "provide",
+          "enter"
+        ],
+        "safeTerms": [
+          "mat share",
+          "mat bata",
+          "never share",
+          "do not share",
+          "don't share",
+          "kabhi share",
+          "kisi ke saath share"
+        ],
+        "negationTerms": ["nahi", "nahin", "not", "never", "no", "mat", "bina", "without"]
+      }
+    }
+  ]
+}

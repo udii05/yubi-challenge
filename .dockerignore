@@ -1,0 +1,12 @@
+node_modules
+.next
+.git
+.gitignore
+data/db.json
+data/audit
+*.log
+*.tmp
+.env
+.env.local
+execution*.json
+tsconfig.tsbuildinfo
