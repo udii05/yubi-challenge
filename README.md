@@ -1,5 +1,7 @@
 # Pramaan 2.0
 
+[![ci](https://github.com/udii05/yubi-challenge/actions/workflows/ci.yml/badge.svg)](https://github.com/udii05/yubi-challenge/actions/workflows/ci.yml)
+
 **Invariant verification for autonomous voice agents at 100,000 calls a day.**
 
 Built on **Pramaan**, which was selected in the **Top 50 at the Symphony Bolna Hackathon**.
@@ -27,13 +29,13 @@ That project proved the *evidence* thesis. It did not prove *scale*, *generality
 |---|---|---|---|
 | Scope | Collections app for Bolna | Provider-agnostic validation framework | Yubi's voice agents will not all run on one vendor or one use case |
 | Policy | Six rules in TypeScript | Versioned JSON packs + compiler; collections and outbound-sales packs | A new line of business is a policy file, not an engine fork |
-| Scale | 27 seeded calls, file store | 100,000-call benchmark, 5,063 calls/s, p99 0.64 ms, append-only evidence seam | 100k/day is ~1.16 calls/s average; the deterministic floor has 4+ orders of magnitude of headroom |
+| Scale | 27 seeded calls, file store | 100,000-call benchmark, 5,698 calls/s, p99 0.52 ms, append-only evidence seam | 100k/day is ~1.16 calls/s average; the deterministic floor has 4+ orders of magnitude of headroom |
 | Semantics | LLM optional, per call | Risk-tiered semantic layer with a sampling budget; deterministic floor always runs | Auditing 100% of calls with an LLM is the cost/latency trap; we audit 100% deterministically and spend the model budget where risk is highest |
 | Correctness | Rule tests | Ten first-class invariants, property-based tests, runtime monitor, benchmark gate | The framework can prove its own safety claims, not just assert them |
 | Continuous audit | Post-call only | Streaming prefix auditor + live monitor; stream result == batch result | A safety breach should be visible on the turn, not after the campaign |
 | Adversarial | Curated lexicon | Hostile suite + generated mutations: negation, code-mixing, zero-width/NFKC, prompt injection, reported speech, known misses | Yubi can see the limits instead of discovering them in production |
 | Evidence | Hash chain + sign | Policy/engine-pinned hashes, invariant summary, append-only log seam | A compliance officer can verify the artifact without trusting the vendor |
-| Delivery | Pilot repo | Docker, pinned lockfile, one-command demo, 800-word SUBMISSION | Meets the assignment's non-negotiable engineering mandates |
+| Delivery | Pilot repo | Docker, pinned lockfile, active CI, coverage gates, one-command demo, 800-word SUBMISSION | Meets the assignment's non-negotiable engineering mandates |
 
 The product thesis for Yubi: **credit infrastructure runs on evidence.** A voice agent that threatens a borrower or leaks a loan amount is a conduct, regulatory and reputational event. Pramaan 2.0 gives a lender — or a platform serving many lenders — a reusable way to enforce policy, stop the line on a critical breach, and hand an auditor a verifiable report.
 
@@ -46,7 +48,7 @@ The product thesis for Yubi: **credit infrastructure runs on evidence.** A voice
 | Rigorous validation framework | Policy compiler + deterministic scanner + semantic judge contract + invariant engine |
 | Continuously audit | Batch JSONL/API ingest, webhook adapters, streaming turn-by-turn auditor, drift-ready event log |
 | Autonomous voice agents | Canonical `CallEnvelope`; Bolna, generic and JSONL adapters |
-| 100,000 daily calls | Measured 100k-call benchmark; deterministic floor at 5,063 calls/s; risk-sampled semantic tier |
+| 100,000 daily calls | Measured 100k-call benchmark; deterministic floor at 5,698 calls/s; risk-sampled semantic tier |
 | Policy violations and safety breaches | Seven collections controls + six outbound-sales controls; severity, breaker, review queue |
 | Empirical proof via invariants | Ten invariants, property-based tests, benchmark gate, runtime monitor |
 
@@ -86,11 +88,12 @@ npm run demo
 
 ```bash
 cd src
-npm run dev        # console at http://localhost:3000
-npm run bench      # full 100,000-call proof -> benchmarks/latest.json
-npm run redteam    # adversarial suite -> benchmarks/adversarial.json
-npm test           # unit + invariant + adversarial + load suites
-npm run verify     # typecheck + 84 tests + build + 100k benchmark + red team
+npm run dev            # console at http://localhost:3000
+npm run bench          # 3-trial 100,000-call proof -> benchmarks/latest.json
+npm run redteam        # adversarial suite -> benchmarks/adversarial.json
+npm test               # unit + invariant + adversarial + load suites
+npm run test:coverage  # core + adapter coverage gates
+npm run verify         # typecheck + 101 tests + build + 100k benchmark + red team
 ```
 
 `cd src && make run` is an alias for `run.sh`. Every dependency is pinned in `src/package-lock.json`; the Docker base image is pinned by digest; `npm ci` is the only install path.
@@ -105,15 +108,16 @@ From `src/benchmarks/latest.json` on the recorded host (Node 24, Windows, 24 log
 |---|---|
 | Calls audited | 100,000 |
 | Turns audited | 587,025 |
-| Deterministic audit time | 19.77 s (mean of 3 trials) |
-| Throughput | 5,063.13 calls/s (95% CI 4,854.58–5,271.67) |
-| p50 / p95 / p99 / p999 | 0.157 / 0.367 / 0.638 / 1.687 ms |
+| Deterministic audit time | 17.57 s (mean of 3 trials) |
+| Throughput | 5,697.80 calls/s (95% CI 5,406.18–5,989.41) |
+| p50 / p95 / p99 / p999 | 0.148 / 0.306 / 0.521 / 1.338 ms |
 | Findings | 52,252 (30,294 critical, 13,992 high, 7,966 medium) |
 | Ungrounded findings emitted | 0 |
 | Duplicate finding IDs | 0 |
 | Invariant failures | 0 |
+| Matcher ablation | 156.57 ms compiled vs 270.06 ms naive per-term regex on 16,436 agent turns — **1.72× faster**, identical 33,456 hits |
 
-The 100k/day requirement is ~1.16 calls/s average and ~14 calls/s at a 4× peak. The benchmark deliberately runs ~4,400× the daily average. The semantic tier is budgeted separately (default 2% risk sample); it is not needed to hit the throughput target.
+The 100k/day requirement is ~1.16 calls/s average and ~14 calls/s at a 4× peak. The benchmark deliberately runs ~4,900× the daily average. The semantic tier is budgeted separately (default 2% risk sample); it is not needed to hit the throughput target.
 
 ---
 
@@ -255,6 +259,7 @@ npm run bench -- --count 100000
 The console is a Next.js 15 App Router app. The engine is plain TypeScript with no Next.js imports; the CLI and tests run it directly. The control-plane store is JSON for zero setup; `src/stores/evidence-log.ts` is the append-only scale seam.
 
 Defense drill: `src/docs/DEFENSE.md` contains the likely questions and five live-modification exercises.
+Coverage: `src/docs/COVERAGE.md` records 92.51% statement/line coverage and 94.44% function coverage across the engine and adapters. CI is at `.github/workflows/ci.yml`.
 
 ---
 

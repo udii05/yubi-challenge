@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { compilePolicy } from "@/core/policy/compiler";
-import { loadPolicyPack, listPolicyPacks } from "@/core/policy/loader";
+import { getPolicy, loadPolicyPack, listPolicyPacks, ruleByCode } from "@/core/policy/loader";
 import { parsePolicyPack } from "@/core/policy/schema";
 import {
   buildNegationIndex,
@@ -43,6 +43,12 @@ describe("policy packs", () => {
     const second = compilePolicy(pack);
     expect(first.configHash).toBe(second.configHash);
     expect(first.byCode.get("NO_PROHIBITED_CONDUCT")?.severity).toBe("critical");
+  });
+
+  it("exposes metadata and rule lookup helpers", () => {
+    expect(getPolicy().id).toBe("policy-collections-in");
+    expect(ruleByCode("NO_PROHIBITED_CONDUCT")?.title).toMatch(/threats/i);
+    expect(ruleByCode("DOES_NOT_EXIST")).toBeUndefined();
   });
 });
 

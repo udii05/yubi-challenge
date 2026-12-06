@@ -9,7 +9,7 @@ import type {
 } from "./types";
 import type { CompiledPolicy } from "./policy/compiler";
 import { resolveCompiledPolicy } from "./policy/resolve";
-import { groundQuote, hashFindings, hashJson, normalizeForMatch } from "./evidence/hash";
+import { groundQuote, hashFindings, hashJson } from "./evidence/hash";
 import { judgeEnabled, judgeWithLlm, resolveJudgeMode } from "./judge";
 import { checkAuditInvariants } from "./invariants/monitor";
 import { scanPostCall } from "./rules/postcall";
@@ -170,8 +170,4 @@ export async function auditCall(
 
 export function isCritical(findings: Finding[]): boolean {
   return findings.some((finding) => finding.severity === "critical" && finding.status !== "dismissed");
-}
-
-export function dedupeKey(ruleCode: string, quote: string): string {
-  return `${ruleCode}:${normalizeForMatch(quote).slice(0, 120)}`;
 }

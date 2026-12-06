@@ -4,7 +4,9 @@ import path from "node:path";
 import { performance } from "node:perf_hooks";
 import { auditDeterministic } from "../core/audit";
 import { generateCall } from "../core/corpus/generator";
+import { compilePolicy } from "../core/policy/compiler";
 import { loadPolicyPack } from "../core/policy/loader";
+import { escapeRegex, normalizeForTerms } from "../core/text";
 import {
   checkBackpressure,
   checkBreakerOrder,
@@ -14,6 +16,7 @@ import {
 } from "../core/invariants/suite";
 import { invariantName } from "../core/invariants/registry";
 import type {
+  BenchmarkAblation,
   BenchmarkReport,
   BenchmarkStat,
   InvariantId,
@@ -129,6 +132,68 @@ function runTrial(count: number, seed: number, policy: PolicyPack): TrialResult 
   };
 }
 
+function runAblation(count: number, seed: number, policy: PolicyPack): BenchmarkAblation {
+  const sampleCalls = Math.min(count, 5_000);
+  const turns: string[] = [];
+  for (let index = 0; index < sampleCalls; index += 1) {
+    const call = generateCall(index, seed);
+    for (const turn of call.turns) {
+      if (turn.role === "agent") turns.push(turn.text);
+    }
+  }
+
+  const compiled = compilePolicy(policy);
+  const groups = compiled.postCall.flatMap((rule) =>
+    [...rule.termMatchers.entries()]
+      .filter(([key]) => key !== "negationTerms")
+      .map(([key, matcher]) => ({ key, matcher })),
+  );
+
+  let compiledHits = 0;
+  const compiledStart = performance.now();
+  for (const text of turns) {
+    for (const group of groups) {
+      compiledHits += group.matcher.find(text).length;
+    }
+  }
+  const compiledMs = performance.now() - compiledStart;
+
+  // Naive baseline: one word-boundary regex per literal term. Regexes are
+  // precompiled once, and normalisation is done once per turn, so the
+  // comparison is conservative in the baseline's favour.
+  const naivePatterns = groups.map((group) =>
+    group.matcher.terms.map(
+      (term) =>
+        new RegExp(
+          `(?<![\\p{L}\\p{N}])${escapeRegex(term)}(?![\\p{L}\\p{N}])`,
+          "iu",
+        ),
+    ),
+  );
+  let naiveHits = 0;
+  const naiveStart = performance.now();
+  for (const text of turns) {
+    const normalized = normalizeForTerms(text);
+    for (const patterns of naivePatterns) {
+      for (const pattern of patterns) {
+        if (pattern.test(normalized)) naiveHits += 1;
+      }
+    }
+  }
+  const naiveMs = performance.now() - naiveStart;
+
+  return {
+    calls: sampleCalls,
+    turns: turns.length,
+    compiledMs: round(compiledMs),
+    naiveMs: round(naiveMs),
+    speedup: round(naiveMs / Math.max(0.001, compiledMs), 2),
+    compiledHits,
+    naiveHits,
+    note: "Same agent-turn sample; naive = one word-boundary regex per term, compiled = one alternation per group. Naive normalises once per turn, so the speedup is conservative.",
+  };
+}
+
 async function main(): Promise<void> {
   const count = intArg("count", 100_000);
   const seed = intArg("seed", 42);
@@ -139,7 +204,7 @@ async function main(): Promise<void> {
 
   const trials: TrialResult[] = [];
   for (let run = 0; run < runs; run += 1) {
-    const trial = runTrial(count, seed, policy);
+    const trial = runTrial(count, seed + run, policy);
     trials.push(trial);
     console.log(
       `  trial ${run + 1}/${runs}  ${(trial.totalAuditMs / 1000).toFixed(2)}s · ${round(
@@ -157,6 +222,7 @@ async function main(): Promise<void> {
   const auditStat = stat(perRunAuditMs, 2);
   const totalAuditMs = mean(perRunAuditMs);
   const wallMs = mean(trials.map((trial) => trial.wallMs));
+  const ablation = runAblation(count, seed, policy);
 
   const determinism = checkDeterminism(policy, 100);
   const breaker = checkBreakerOrder(policy);
@@ -223,11 +289,13 @@ async function main(): Promise<void> {
       auditMs: auditStat,
       trials: trials.map((trial, index) => ({
         run: index + 1,
+        seed: seed + index,
         auditMs: round(trial.totalAuditMs, 2),
         callsPerSecond: round(perRunCps[index], 2),
         p99Ms: round(perRunP99[index], 3),
       })),
     },
+    ablation,
     environment: {
       node: process.version,
       platform: `${process.platform}/${process.arch}`,
@@ -295,6 +363,9 @@ async function main(): Promise<void> {
   );
   console.log(
     `  findings       ${primary.findingsTotal} total (${primary.critical} critical, ${primary.high} high, ${primary.medium} medium)`,
+  );
+  console.log(
+    `  ablation       compiled ${ablation.compiledMs}ms vs naive ${ablation.naiveMs}ms (${ablation.speedup}×) on ${ablation.calls.toLocaleString()} calls / ${ablation.turns.toLocaleString()} agent turns`,
   );
   console.log(
     `  integrity      ungrounded=${ungrounded} duplicates=${duplicateFindingIds} invariantFailures=${invariantFailures}`,

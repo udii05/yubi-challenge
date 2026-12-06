@@ -306,9 +306,21 @@ export interface BenchmarkStat {
 
 export interface BenchmarkTrial {
   run: number;
+  seed: number;
   auditMs: number;
   callsPerSecond: number;
   p99Ms: number;
+}
+
+export interface BenchmarkAblation {
+  calls: number;
+  turns: number;
+  compiledMs: number;
+  naiveMs: number;
+  speedup: number;
+  compiledHits: number;
+  naiveHits: number;
+  note: string;
 }
 
 export interface BenchmarkReport {
@@ -320,6 +332,7 @@ export interface BenchmarkReport {
     auditMs: BenchmarkStat;
     trials: BenchmarkTrial[];
   };
+  ablation?: BenchmarkAblation;
   environment: {
     node: string;
     platform: string;

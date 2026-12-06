@@ -1,12 +1,13 @@
-# Optional CI recipe. The submission schema keeps the repository root limited
-# to README.md, SUBMISSION.md, Dockerfile, src/ and tests/. To enable this
-# workflow, copy it to `.github/workflows/ci.yml` in a fork or after submission.
 name: ci
 
 on:
   push:
     branches: ["**"]
   pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   verify:
@@ -31,14 +32,22 @@ jobs:
       - name: Typecheck
         run: npm run typecheck
 
-      - name: Tests (unit + invariants + adversarial + load)
-        run: npm test
+      - name: Tests with coverage gates
+        run: npm run test:coverage
 
-      - name: Build
+      - name: Production build
         run: npm run build
 
-      - name: 20k scale proof (fast CI)
-        run: npm run bench -- --count 20000
+      - name: 20k statistical benchmark (fast CI)
+        run: npm run bench -- --count 20000 --runs 2
 
       - name: Adversarial red-team
         run: npm run redteam
+
+      - name: Upload coverage artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage
+          path: src/coverage
+          if-no-files-found: ignore

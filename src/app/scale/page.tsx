@@ -18,6 +18,7 @@ export default async function ScalePage() {
   const benchmark = readBenchmark();
   const adversarial = readAdversarial();
   const stats = benchmark?.statistics;
+  const ablation = benchmark?.ablation;
 
   return (
     <div>
@@ -150,6 +151,7 @@ export default async function ScalePage() {
                   <thead>
                     <tr>
                       <th>Run</th>
+                      <th>Seed</th>
                       <th>Audit time</th>
                       <th>Calls/s</th>
                       <th>p99</th>
@@ -159,6 +161,7 @@ export default async function ScalePage() {
                     {stats.trials.map((trial) => (
                       <tr key={trial.run}>
                         <td className="font-mono text-[10px]">#{trial.run}</td>
+                        <td className="font-mono text-[10px]">{trial.seed}</td>
                         <td>{(trial.auditMs / 1000).toFixed(2)} s</td>
                         <td>{n(trial.callsPerSecond, 2)}</td>
                         <td>{trial.p99Ms} ms</td>
@@ -166,6 +169,7 @@ export default async function ScalePage() {
                     ))}
                     <tr>
                       <td className="font-semibold text-[#1d353c]">Mean</td>
+                      <td>—</td>
                       <td>{(stats.auditMs.mean / 1000).toFixed(2)} s</td>
                       <td className="font-semibold text-[#0f6b7a]">
                         {n(stats.callsPerSecond.mean, 2)}
@@ -174,6 +178,7 @@ export default async function ScalePage() {
                     </tr>
                     <tr>
                       <td className="font-semibold text-[#1d353c]">95% CI</td>
+                      <td>—</td>
                       <td>—</td>
                       <td>
                         {n(stats.callsPerSecond.ci95Low, 2)}–{n(stats.callsPerSecond.ci95High, 2)}
@@ -184,9 +189,55 @@ export default async function ScalePage() {
                     </tr>
                     <tr>
                       <td className="font-semibold text-[#1d353c]">Std dev</td>
+                      <td>—</td>
                       <td>{(stats.auditMs.stddev / 1000).toFixed(2)} s</td>
                       <td>{n(stats.callsPerSecond.stddev, 2)}</td>
                       <td>{stats.p99Ms.stddev} ms</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          ) : null}
+
+          {ablation ? (
+            <section className="simple-process-section">
+              <div className="simple-section-title">
+                <div>
+                  <p className="simple-eyebrow">Ablation</p>
+                  <h2>Compiled matcher vs naive per-term regex.</h2>
+                  <p className="simple-section-copy">{ablation.note}</p>
+                </div>
+                <Badge tone="success">{ablation.speedup}× faster</Badge>
+              </div>
+              <div className="simple-card overflow-hidden p-0">
+                <table className="simple-table">
+                  <thead>
+                    <tr>
+                      <th>Path</th>
+                      <th>Time</th>
+                      <th>Hits</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td className="text-[11px] font-semibold text-[#1d353c]">
+                        Compiled alternation (shipped)
+                      </td>
+                      <td>{n(ablation.compiledMs, 2)} ms</td>
+                      <td>{n(ablation.compiledHits)}</td>
+                    </tr>
+                    <tr>
+                      <td className="text-[11px] font-semibold text-[#1d353c]">
+                        Naive per-term regex (baseline)
+                      </td>
+                      <td>{n(ablation.naiveMs, 2)} ms</td>
+                      <td>{n(ablation.naiveHits)}</td>
+                    </tr>
+                    <tr>
+                      <td className="font-semibold text-[#1d353c]">Speedup</td>
+                      <td className="font-semibold text-[#0f6b7a]">{ablation.speedup}×</td>
+                      <td>—</td>
                     </tr>
                   </tbody>
                 </table>

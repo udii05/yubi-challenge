@@ -13,6 +13,7 @@ src/.env.local
 dev.pid
 .DS_Store
 src/tsconfig.tsbuildinfo
+src/coverage/
 
 *.err
 execution*.json
