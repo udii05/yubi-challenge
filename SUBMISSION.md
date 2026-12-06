@@ -41,12 +41,12 @@ Tests cover negation, code-mixing, zero-width/full-width, punctuation obfuscatio
 
 ## 6. Empirical Benchmarks & Performance Metrics
 
-Environment: Node 24.13.0, Windows, 24 logical CPUs. Baseline: 100,000 seeded synthetic calls, 587,025 turns (≈5.9 turns/call), hostile mix; this is an engine benchmark, not a production traffic estimate.
+Node 24.13.0, Windows, 24 CPUs; 100,000 seeded calls, 587,025 turns (≈5.9/call), hostile mix; engine benchmark, not production traffic.
 
-- 23.50 s audit, 4,519.52 calls/s, p50/p95/p99/p999 0.181/0.401/0.722/1.653 ms.
+- 19.77 s audit (3 trials), 5,063 calls/s (95% CI 4,855–5,272), p50/p95/p99/p999 0.157/0.367/0.638/1.687 ms.
 - 52,252 findings (30,294 critical), 0 ungrounded, 0 invariant failures.
 
-100k/day is ~1.16 calls/s average, ~14/s at 4× peak; the floor runs ~3,900× the daily average. 84 tests; adversarial 17/19 as expected, one documented false positive (reported speech) and one documented miss (implied threat).
+100k/day is ~1.16 calls/s average, ~14/s at 4× peak; the floor runs ~4,400× the daily average. 84 tests; adversarial 17/19 as expected, one documented false positive (reported speech) and one documented miss (implied threat).
 
 ## 7. Trade-Off Analysis & Scalability Limits
 

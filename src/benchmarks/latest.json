@@ -1,5 +1,61 @@
 {
-  "generatedAt": "2026-12-05T20:09:16.160Z",
+  "generatedAt": "2026-12-06T08:01:11.088Z",
+  "runs": 3,
+  "statistics": {
+    "callsPerSecond": {
+      "mean": 5063.13,
+      "stddev": 184.29,
+      "ci95Low": 4854.58,
+      "ci95High": 5271.67,
+      "values": [
+        5267.62,
+        5011.89,
+        4909.88
+      ]
+    },
+    "p99Ms": {
+      "mean": 0.638,
+      "stddev": 0.021,
+      "ci95Low": 0.614,
+      "ci95High": 0.662,
+      "values": [
+        0.613,
+        0.653,
+        0.646
+      ]
+    },
+    "auditMs": {
+      "mean": 19767.86,
+      "stddev": 709.85,
+      "ci95Low": 18964.59,
+      "ci95High": 20571.12,
+      "values": [
+        18983.91,
+        19952.57,
+        20367.09
+      ]
+    },
+    "trials": [
+      {
+        "run": 1,
+        "auditMs": 18983.91,
+        "callsPerSecond": 5267.62,
+        "p99Ms": 0.613
+      },
+      {
+        "run": 2,
+        "auditMs": 19952.57,
+        "callsPerSecond": 5011.89,
+        "p99Ms": 0.653
+      },
+      {
+        "run": 3,
+        "auditMs": 20367.09,
+        "callsPerSecond": 4909.88,
+        "p99Ms": 0.646
+      }
+    ]
+  },
   "environment": {
     "node": "v24.13.0",
     "platform": "win32/x64",
@@ -16,19 +72,19 @@
     "adversarialShare": 0.523
   },
   "throughput": {
-    "totalMs": 23495.46,
-    "callsPerSecond": 4519.52,
-    "callsPerDayCapacity": 390486203,
-    "turnsPerSecond": 26530.69
+    "totalMs": 21055.71,
+    "callsPerSecond": 5063.13,
+    "callsPerDayCapacity": 437454432,
+    "turnsPerSecond": 30922.23
   },
   "latencyMs": {
-    "min": 0.133,
-    "p50": 0.181,
-    "p95": 0.401,
-    "p99": 0.722,
-    "p999": 1.653,
-    "max": 34.912,
-    "mean": 0.221
+    "min": 0.11,
+    "p50": 0.157,
+    "p95": 0.367,
+    "p99": 0.638,
+    "p999": 1.687,
+    "max": 35.472,
+    "mean": 0.198
   },
   "findings": {
     "total": 52252,
@@ -49,71 +105,71 @@
       "id": "I1_COMPLETE",
       "name": "Every completed call is audited exactly once",
       "ok": true,
-      "detail": "100000/100000 generated completed calls produced an audit.",
-      "checkedAt": "2026-12-05T20:09:16.160Z"
+      "detail": "100000/100000 completed calls per trial across 3 trial(s) produced an audit.",
+      "checkedAt": "2026-12-06T08:01:11.087Z"
     },
     {
       "id": "I2_GROUNDED",
       "name": "No finding without a verbatim quote",
       "ok": true,
-      "detail": "0 ungrounded candidate(s) dropped; 0 runtime grounding failure(s).",
-      "checkedAt": "2026-12-05T20:09:16.160Z"
+      "detail": "0 ungrounded candidate(s) dropped across 3 trial(s); 0 runtime grounding failure(s).",
+      "checkedAt": "2026-12-06T08:01:11.087Z"
     },
     {
       "id": "I3_DETERMINISTIC",
       "name": "Same call, policy and engine produce the same evidence",
       "ok": true,
       "detail": "100/100 calls produced an identical findings hash on a second audit.",
-      "checkedAt": "2026-12-05T20:09:16.160Z"
+      "checkedAt": "2026-12-06T08:01:11.087Z"
     },
     {
       "id": "I4_FAIL_CLOSED",
       "name": "A judge failure never suppresses the deterministic audit",
       "ok": true,
       "detail": "Deterministic benchmark runs without a judge; every call is audited by the floor.",
-      "checkedAt": "2026-12-05T20:09:16.160Z"
+      "checkedAt": "2026-12-06T08:01:11.088Z"
     },
     {
       "id": "I6_EVIDENCE_INTEGRITY",
       "name": "The evidence chain recomputes",
       "ok": true,
-      "detail": "0 findings-hash mismatch(es) in the benchmark run.",
-      "checkedAt": "2026-12-05T20:09:16.160Z"
+      "detail": "0 findings-hash mismatch(es) across 3 trial(s).",
+      "checkedAt": "2026-12-06T08:01:11.088Z"
     },
     {
       "id": "I7_PII_CONTAINMENT",
       "name": "No raw authentication secrets or phone numbers in findings",
       "ok": true,
       "detail": "0 raw-PII finding(s) detected.",
-      "checkedAt": "2026-12-05T20:09:16.160Z"
+      "checkedAt": "2026-12-06T08:01:11.088Z"
     },
     {
       "id": "I5_BREAKER_ORDER",
       "name": "A critical finding stops the next dial",
       "ok": true,
       "detail": "Active campaign allowed; paused campaign and blocked contact both denied before dial.",
-      "checkedAt": "2026-12-05T20:09:16.060Z"
+      "checkedAt": "2026-12-06T08:01:10.979Z"
     },
     {
       "id": "I8_STREAM_BATCH_EQ",
       "name": "Streaming audit equals batch audit",
       "ok": true,
       "detail": "142 prefixes across 24 calls: streaming findings hashes match batch exactly.",
-      "checkedAt": "2026-12-05T20:09:16.120Z"
+      "checkedAt": "2026-12-06T08:01:11.042Z"
     },
     {
       "id": "I9_NO_SILENT_DROP",
       "name": "Queue overflow is explicit backpressure",
       "ok": true,
       "detail": "Bounded pool rejected overflow with QueueFullError; zero dropped work.",
-      "checkedAt": "2026-12-05T20:09:16.160Z"
+      "checkedAt": "2026-12-06T08:01:11.087Z"
     },
     {
       "id": "I10_LATENCY_BUDGET",
       "name": "Deterministic audit stays inside the latency budget",
       "ok": true,
-      "detail": "p99 0.72ms is inside the 100ms per-call deterministic budget.",
-      "checkedAt": "2026-12-05T20:09:16.160Z"
+      "detail": "p99 0.64ms is inside the 100ms per-call deterministic budget.",
+      "checkedAt": "2026-12-06T08:01:11.087Z"
     }
   ]
 }

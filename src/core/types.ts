@@ -296,8 +296,30 @@ export interface CanonicalCall extends CallEnvelope {
   transcriptHash: string;
 }
 
+export interface BenchmarkStat {
+  mean: number;
+  stddev: number;
+  ci95Low: number;
+  ci95High: number;
+  values: number[];
+}
+
+export interface BenchmarkTrial {
+  run: number;
+  auditMs: number;
+  callsPerSecond: number;
+  p99Ms: number;
+}
+
 export interface BenchmarkReport {
   generatedAt: string;
+  runs?: number;
+  statistics?: {
+    callsPerSecond: BenchmarkStat;
+    p99Ms: BenchmarkStat;
+    auditMs: BenchmarkStat;
+    trials: BenchmarkTrial[];
+  };
   environment: {
     node: string;
     platform: string;

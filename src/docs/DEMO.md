@@ -27,7 +27,7 @@ Open **Live monitor**, click **Start live call**. The call streams turn by turn.
 “The deterministic floor is in the hot path. No model latency, no paraphrase, no fabricated quote.”
 
 **0:50 — control room.**
-Open **Control room**. Point at coverage (100%), invariant posture (10/10), throughput (4,519 calls/s, p99 0.72 ms), and the review queue.
+Open **Control room**. Point at coverage (100%), invariant posture (10/10), throughput (5,063 calls/s, p99 0.64 ms), and the review queue.
 “Every number is computed from stored data or the benchmark artifact, not typed into a slide.”
 
 **1:20 — scale proof.**

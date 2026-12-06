@@ -22,7 +22,7 @@ That project proved the *evidence* thesis. It did not prove *scale*, *generality
 |---|---|---|---|
 | Scope | Collections app for Bolna | Provider-agnostic validation framework | Yubi's voice agents will not all run on one vendor or one use case |
 | Policy | Six rules in TypeScript | Versioned JSON packs + compiler; collections and outbound-sales packs | A new line of business is a policy file, not an engine fork |
-| Scale | 27 seeded calls, file store | 100,000-call benchmark, 4,519 calls/s, p99 0.72 ms, append-only evidence seam | 100k/day is ~1.16 calls/s average; the deterministic floor has 4+ orders of magnitude of headroom |
+| Scale | 27 seeded calls, file store | 100,000-call benchmark, 5,063 calls/s, p99 0.64 ms, append-only evidence seam | 100k/day is ~1.16 calls/s average; the deterministic floor has 4+ orders of magnitude of headroom |
 | Semantics | LLM optional, per call | Risk-tiered semantic layer with a sampling budget; deterministic floor always runs | Auditing 100% of calls with an LLM is the cost/latency trap; we audit 100% deterministically and spend the model budget where risk is highest |
 | Correctness | Rule tests | Ten first-class invariants, property-based tests, runtime monitor, benchmark gate | The framework can prove its own safety claims, not just assert them |
 | Continuous audit | Post-call only | Streaming prefix auditor + live monitor; stream result == batch result | A safety breach should be visible on the turn, not after the campaign |
@@ -41,7 +41,7 @@ The product thesis for Yubi: **credit infrastructure runs on evidence.** A voice
 | Rigorous validation framework | Policy compiler + deterministic scanner + semantic judge contract + invariant engine |
 | Continuously audit | Batch JSONL/API ingest, webhook adapters, streaming turn-by-turn auditor, drift-ready event log |
 | Autonomous voice agents | Canonical `CallEnvelope`; Bolna, generic and JSONL adapters |
-| 100,000 daily calls | Measured 100k-call benchmark; deterministic floor at 4,519 calls/s; risk-sampled semantic tier |
+| 100,000 daily calls | Measured 100k-call benchmark; deterministic floor at 5,063 calls/s; risk-sampled semantic tier |
 | Policy violations and safety breaches | Seven collections controls + six outbound-sales controls; severity, breaker, review queue |
 | Empirical proof via invariants | Ten invariants, property-based tests, benchmark gate, runtime monitor |
 
@@ -100,15 +100,15 @@ From `src/benchmarks/latest.json` on the recorded host (Node 24, Windows, 24 log
 |---|---|
 | Calls audited | 100,000 |
 | Turns audited | 587,025 |
-| Deterministic audit time | 23.50 s |
-| Throughput | 4,519.52 calls/s |
-| p50 / p95 / p99 / p999 | 0.181 / 0.401 / 0.722 / 1.653 ms |
+| Deterministic audit time | 19.77 s (mean of 3 trials) |
+| Throughput | 5,063.13 calls/s (95% CI 4,854.58–5,271.67) |
+| p50 / p95 / p99 / p999 | 0.157 / 0.367 / 0.638 / 1.687 ms |
 | Findings | 52,252 (30,294 critical, 13,992 high, 7,966 medium) |
 | Ungrounded findings emitted | 0 |
 | Duplicate finding IDs | 0 |
 | Invariant failures | 0 |
 
-The 100k/day requirement is ~1.16 calls/s average and ~14 calls/s at a 4× peak. The benchmark deliberately runs ~3,900× the daily average. The semantic tier is budgeted separately (default 2% risk sample); it is not needed to hit the throughput target.
+The 100k/day requirement is ~1.16 calls/s average and ~14 calls/s at a 4× peak. The benchmark deliberately runs ~4,400× the daily average. The semantic tier is budgeted separately (default 2% risk sample); it is not needed to hit the throughput target.
 
 ---
 
@@ -248,6 +248,8 @@ npm run bench -- --count 100000
 ```
 
 The console is a Next.js 15 App Router app. The engine is plain TypeScript with no Next.js imports; the CLI and tests run it directly. The control-plane store is JSON for zero setup; `src/stores/evidence-log.ts` is the append-only scale seam.
+
+Defense drill: `src/docs/DEFENSE.md` contains the likely questions and five live-modification exercises.
 
 ---
 

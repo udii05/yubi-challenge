@@ -1,0 +1,15 @@
+* text=auto
+
+# Shell scripts must be LF; CRLF breaks `bash src/run.sh` on Windows clones.
+*.sh text eol=lf
+Dockerfile text eol=lf
+Makefile text eol=lf
+
+# PowerShell and Windows-native scripts.
+*.ps1 text eol=crlf
+
+# Structured text stays LF for stable diffs and hashing.
+*.json text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf

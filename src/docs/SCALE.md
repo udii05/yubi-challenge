@@ -10,7 +10,7 @@
 | 8 business hours | 3.47 |
 | 4× peak on the 8-hour rate | 13.9 |
 
-The deterministic floor measured **4,519.52 calls/s** on one Node process. That is roughly **325× the 4× peak**. The interesting scale problem is not the floor; it is the semantic tier and the evidence store.
+The deterministic floor measured **5,063.13 calls/s** across three trials (95% CI 4,854.58–5,271.67) on one Node process. That is roughly **364× the 4× peak**. The interesting scale problem is not the floor; it is the semantic tier and the evidence store.
 
 ## Measured benchmark
 
@@ -20,9 +20,9 @@ Artifact: `src/benchmarks/latest.json`.
 |---|---|
 | Calls | 100,000 |
 | Turns | 587,025 |
-| Audit time | 23.50 s |
-| Throughput | 4,519.52 calls/s |
-| p50 / p95 / p99 / p999 | 0.181 / 0.401 / 0.722 / 1.653 ms |
+| Audit time | 19.77 s (mean of 3) |
+| Throughput | 5,063.13 calls/s (95% CI 4,854.58–5,271.67) |
+| p50 / p95 / p99 / p999 | 0.157 / 0.367 / 0.638 / 1.687 ms |
 | Findings | 52,252 (30,294 critical, 13,992 high, 7,966 medium) |
 | Ungrounded emitted | 0 |
 | Invariant failures | 0 |

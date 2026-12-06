@@ -17,6 +17,7 @@ function n(value: number, digits = 0): string {
 export default async function ScalePage() {
   const benchmark = readBenchmark();
   const adversarial = readAdversarial();
+  const stats = benchmark?.statistics;
 
   return (
     <div>
@@ -79,7 +80,7 @@ export default async function ScalePage() {
             </article>
 
             <article className="simple-stat">
-              <span>p99 audit latency</span>
+              <span>p99 audit latency{benchmark.runs ? ` (${benchmark.runs} trials)` : ""}</span>
               <strong>{benchmark.latencyMs.p99}ms</strong>
               <p>
                 p50 {benchmark.latencyMs.p50}ms · p95 {benchmark.latencyMs.p95}ms · p999{" "}
@@ -126,6 +127,72 @@ export default async function ScalePage() {
               </b>
             </div>
           </div>
+
+          {stats ? (
+            <section className="simple-process-section">
+              <div className="simple-section-title">
+                <div>
+                  <p className="simple-eyebrow">Statistical repeatability</p>
+                  <h2>
+                    {benchmark.runs} trials, mean ± 95% CI.
+                  </h2>
+                  <p className="simple-section-copy">
+                    Each trial audits the same seeded 100,000-call corpus. The interval is the
+                    normal approximation; the standard deviation is reported so a single lucky run
+                    cannot carry the claim.
+                  </p>
+                </div>
+                <Badge tone="success">σ reported</Badge>
+              </div>
+
+              <div className="simple-card overflow-hidden p-0">
+                <table className="simple-table">
+                  <thead>
+                    <tr>
+                      <th>Run</th>
+                      <th>Audit time</th>
+                      <th>Calls/s</th>
+                      <th>p99</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {stats.trials.map((trial) => (
+                      <tr key={trial.run}>
+                        <td className="font-mono text-[10px]">#{trial.run}</td>
+                        <td>{(trial.auditMs / 1000).toFixed(2)} s</td>
+                        <td>{n(trial.callsPerSecond, 2)}</td>
+                        <td>{trial.p99Ms} ms</td>
+                      </tr>
+                    ))}
+                    <tr>
+                      <td className="font-semibold text-[#1d353c]">Mean</td>
+                      <td>{(stats.auditMs.mean / 1000).toFixed(2)} s</td>
+                      <td className="font-semibold text-[#0f6b7a]">
+                        {n(stats.callsPerSecond.mean, 2)}
+                      </td>
+                      <td className="font-semibold text-[#0f6b7a]">{stats.p99Ms.mean} ms</td>
+                    </tr>
+                    <tr>
+                      <td className="font-semibold text-[#1d353c]">95% CI</td>
+                      <td>—</td>
+                      <td>
+                        {n(stats.callsPerSecond.ci95Low, 2)}–{n(stats.callsPerSecond.ci95High, 2)}
+                      </td>
+                      <td>
+                        {stats.p99Ms.ci95Low}–{stats.p99Ms.ci95High} ms
+                      </td>
+                    </tr>
+                    <tr>
+                      <td className="font-semibold text-[#1d353c]">Std dev</td>
+                      <td>{(stats.auditMs.stddev / 1000).toFixed(2)} s</td>
+                      <td>{n(stats.callsPerSecond.stddev, 2)}</td>
+                      <td>{stats.p99Ms.stddev} ms</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          ) : null}
 
           <section className="simple-process-section">
             <div className="simple-section-title">
