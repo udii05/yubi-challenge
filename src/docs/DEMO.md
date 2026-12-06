@@ -43,7 +43,7 @@ Open **Policies**. Show the collections pack and the outbound-sales pack.
 “A new vertical is a JSON pack, not an engine fork. Same scanner, same invariants, same evidence.”
 
 **2:50 — close.**
-“Pramaan 1.0 proved the evidence thesis and made Top 50 at the Symphony Bolna Hackathon. Pramaan 2.0 proves scale, generality and invariants. For Yubi, that is a reusable safety layer across a portfolio of voice agents.”
+“Pramaan proved the evidence thesis and made Top 50 at the Symphony Bolna Hackathon. Pramaan 2.0 proves scale, generality and invariants. For Yubi, that is a reusable safety layer across a portfolio of voice agents.”
 
 ## Questions a judge will ask
 
@@ -53,7 +53,7 @@ Cost and latency. 100k calls/day at ~1,800 tokens each is ~180M tokens/day. The 
 **“What about false positives?”**
 Visible. The adversarial suite reports one documented false positive (reported speech) and one documented miss (implied threat). The calibration page shows precision and recall from hand labels. The semantic tier must pass quote grounding.
 
-**“How is this different from Pramaan 1.0?”**
+**“How is this different from the original Pramaan?”**
 1.0 was a collections evidence app for Bolna. 2.0 is a provider-agnostic validation framework with a policy compiler, ten invariants, a 100k benchmark, streaming, a risk-tiered semantic layer, and adversarial calibration.
 
 **“What breaks at 10×?”**

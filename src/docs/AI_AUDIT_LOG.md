@@ -36,7 +36,7 @@ find(text) {
 
 **Why it was rejected.** The cost and latency model is in `docs/SCALE.md`: ~180M tokens/day at ~1,800 tokens per call, plus model concurrency at peak. The model is also the least reproducible component. The design changed to a deterministic floor on 100% of calls and a risk-sampled semantic tier (default 2%). Quote grounding still applies to every model finding.
 
-## Instance 3 — substring matching (`fir` inside `confirm`) — carried from Pramaan 1.0
+## Instance 3 — substring matching (`fir` inside `confirm`) — carried from the original Pramaan
 
 **What the AI generated in the earlier project.** A plain substring search for threat terms. `fir` matched `confirm`, turning a compliant verification sentence into a critical finding.
 

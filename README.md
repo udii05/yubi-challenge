@@ -6,11 +6,16 @@ Built on **Pramaan**, which was selected in the **Top 50 at the Symphony Bolna H
 
 Pramaan 2.0 is the Yubi Engineering Campus Challenge submission for **Problem 4 — AI Voice Agent Safety & Invariant Verification**. It is a validation framework, not a dashboard: a customer-authored policy compiles into executable controls, every completed call passes through a deterministic floor, a risk-sampled semantic layer adds recall, and every finding is grounded in a verbatim quote and chained into a signed evidence report.
 
+Candidate: Udita Chakraborty
+Institution: VIT Bhopal University
+Roll Number: 23BAI10653
+Repository: https://github.com/udii05/yubi-challenge
+
 ---
 
-## What Pramaan 1.0 was
+## What Pramaan was
 
-Pramaan 1.0 was built for the Bolna Buildathon. It sat beside a Bolna collections campaign and answered one question: *prove what the agent said, and prove you stopped it when it went wrong.*
+Pramaan was built for the Bolna Buildathon. It sat beside a Bolna collections campaign and answered one question: *prove what the agent said, and prove you stopped it when it went wrong.*
 
 It had six controls (calling window, consent/DND/attempt cap, script disclosure, spoken disclosure, third-party disclosure, prohibited conduct), a deterministic pre-dial gate, an optional LLM judge, quote grounding, a circuit breaker, a SHA-256 evidence chain, and honest calibration on 27 hand-labelled calls. It ran as a Next.js app with a file store and 48 tests.
 
@@ -18,7 +23,7 @@ That project proved the *evidence* thesis. It did not prove *scale*, *generality
 
 ## What changed in 2.0, and why it matters to Yubi
 
-| Dimension | Pramaan 1.0 | Pramaan 2.0 | Why Yubi should care |
+| Dimension | Pramaan | Pramaan 2.0 | Why Yubi should care |
 |---|---|---|---|
 | Scope | Collections app for Bolna | Provider-agnostic validation framework | Yubi's voice agents will not all run on one vendor or one use case |
 | Policy | Six rules in TypeScript | Versioned JSON packs + compiler; collections and outbound-sales packs | A new line of business is a policy file, not an engine fork |
@@ -204,7 +209,7 @@ Both packs carry clause references, citations, severity, kind and implementation
 ## Repository structure
 
 ```
-yubi-challenge-pramaan/
+yubi-challenge/
 ├── README.md
 ├── SUBMISSION.md
 ├── Dockerfile
@@ -264,8 +269,12 @@ Defense drill: `src/docs/DEFENSE.md` contains the likely questions and five live
 ## Submission
 
 Problem 4 — AI Voice Agent Safety & Invariant Verification.
-Candidate: **Udita Chakraborty**, VIT Bhopal University, 23BAI10653.
-Repository: <https://github.com/udii05/yubi-challenge-pramaan>.
+
+Candidate: Udita Chakraborty
+Institution: VIT Bhopal University
+Roll Number: 23BAI10653
+Repository: https://github.com/udii05/yubi-challenge
+
 The frozen commit SHA is recorded in `SUBMISSION.md`.
 
 ## Freeze
