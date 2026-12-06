@@ -33,6 +33,30 @@ Environment: Node 24.13.0, Windows, 24 logical CPUs, seeded synthetic corpus. Th
 
 On the same 16,436 agent turns, the shipped compiled alternation matcher ran in **156.57 ms** versus **270.06 ms** for the naive per-term regex baseline — **1.72× faster with identical 33,456 hits**. The naive baseline normalises once per turn, so the speedup is conservative in the baseline's favour. This is the exact hot-path optimisation that makes the deterministic floor viable at 100k/day.
 
+## 10× empirical check
+
+Artifact: `src/benchmarks/scale-1m.json`.
+
+Command:
+
+```bash
+cd src
+npm run bench -- --count 1000000 --runs 1 --out benchmarks/scale-1m.json
+```
+
+| Metric | Result |
+|---|---|
+| Calls | 1,000,000 |
+| Turns | 5,869,975 |
+| Audit time | 229.09 s |
+| Throughput | 4,365.09 calls/s |
+| p99 | 0.75 ms |
+| Findings | 520,075 |
+| Ungrounded | 0 |
+| Invariant failures | 0 |
+
+The sustained rate is lower than the 100k burst because the process holds a larger duration array and finding-ID set, but the deterministic floor still clears the 1M/day requirement by three orders of magnitude. This is the empirical 10× check behind the architectural claim.
+
 ## Why tier the semantic audit
 
 Auditing 100% of calls with an LLM is the cost and latency trap:

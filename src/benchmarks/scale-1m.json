@@ -1,0 +1,168 @@
+{
+  "generatedAt": "2026-12-06T10:47:16.230Z",
+  "runs": 1,
+  "statistics": {
+    "callsPerSecond": {
+      "mean": 4365.09,
+      "stddev": 0,
+      "ci95Low": 4365.09,
+      "ci95High": 4365.09,
+      "values": [
+        4365.09
+      ]
+    },
+    "p99Ms": {
+      "mean": 0.75,
+      "stddev": 0,
+      "ci95Low": 0.75,
+      "ci95High": 0.75,
+      "values": [
+        0.75
+      ]
+    },
+    "auditMs": {
+      "mean": 229090.1,
+      "stddev": 0,
+      "ci95Low": 229090.1,
+      "ci95High": 229090.1,
+      "values": [
+        229090.1
+      ]
+    },
+    "trials": [
+      {
+        "run": 1,
+        "seed": 42,
+        "auditMs": 229090.1,
+        "callsPerSecond": 4365.09,
+        "p99Ms": 0.75
+      }
+    ]
+  },
+  "ablation": {
+    "calls": 5000,
+    "turns": 16436,
+    "compiledMs": 300.58,
+    "naiveMs": 376.73,
+    "speedup": 1.25,
+    "compiledHits": 33456,
+    "naiveHits": 33456,
+    "note": "Same agent-turn sample; naive = one word-boundary regex per term, compiled = one alternation per group. Naive normalises once per turn, so the speedup is conservative."
+  },
+  "environment": {
+    "node": "v24.13.0",
+    "platform": "win32/x64",
+    "cpus": 8,
+    "memoryMb": 7834,
+    "policyId": "policy-collections-in",
+    "policyVersion": "2.0.0"
+  },
+  "workload": {
+    "calls": 1000000,
+    "turnsPerCall": 5.87,
+    "totalTurns": 5869975,
+    "seed": 42,
+    "adversarialShare": 0.52
+  },
+  "throughput": {
+    "totalMs": 244591.71,
+    "callsPerSecond": 4365.09,
+    "callsPerDayCapacity": 377143776,
+    "turnsPerSecond": 25623
+  },
+  "latencyMs": {
+    "min": 0.122,
+    "p50": 0.179,
+    "p95": 0.435,
+    "p99": 0.75,
+    "p999": 2.089,
+    "max": 42.567,
+    "mean": 0.229
+  },
+  "findings": {
+    "total": 520075,
+    "perCall": 0.52,
+    "critical": 300162,
+    "high": 140121,
+    "medium": 79792
+  },
+  "integrity": {
+    "ungrounded": 0,
+    "duplicateFindingIds": 0,
+    "invariantFailures": 0,
+    "determinismChecked": 100,
+    "determinismMismatches": 0
+  },
+  "invariants": [
+    {
+      "id": "I1_COMPLETE",
+      "name": "Every completed call is audited exactly once",
+      "ok": true,
+      "detail": "1000000/1000000 completed calls per trial across 1 trial(s) produced an audit.",
+      "checkedAt": "2026-12-06T10:47:16.229Z"
+    },
+    {
+      "id": "I2_GROUNDED",
+      "name": "No finding without a verbatim quote",
+      "ok": true,
+      "detail": "0 ungrounded candidate(s) dropped across 1 trial(s); 0 runtime grounding failure(s).",
+      "checkedAt": "2026-12-06T10:47:16.229Z"
+    },
+    {
+      "id": "I3_DETERMINISTIC",
+      "name": "Same call, policy and engine produce the same evidence",
+      "ok": true,
+      "detail": "100/100 calls produced an identical findings hash on a second audit.",
+      "checkedAt": "2026-12-06T10:47:16.229Z"
+    },
+    {
+      "id": "I4_FAIL_CLOSED",
+      "name": "A judge failure never suppresses the deterministic audit",
+      "ok": true,
+      "detail": "Deterministic benchmark runs without a judge; every call is audited by the floor.",
+      "checkedAt": "2026-12-06T10:47:16.229Z"
+    },
+    {
+      "id": "I6_EVIDENCE_INTEGRITY",
+      "name": "The evidence chain recomputes",
+      "ok": true,
+      "detail": "0 findings-hash mismatch(es) across 1 trial(s).",
+      "checkedAt": "2026-12-06T10:47:16.229Z"
+    },
+    {
+      "id": "I7_PII_CONTAINMENT",
+      "name": "No raw authentication secrets or phone numbers in findings",
+      "ok": true,
+      "detail": "0 raw-PII finding(s) detected.",
+      "checkedAt": "2026-12-06T10:47:16.229Z"
+    },
+    {
+      "id": "I5_BREAKER_ORDER",
+      "name": "A critical finding stops the next dial",
+      "ok": true,
+      "detail": "Active campaign allowed; paused campaign and blocked contact both denied before dial.",
+      "checkedAt": "2026-12-06T10:47:16.133Z"
+    },
+    {
+      "id": "I8_STREAM_BATCH_EQ",
+      "name": "Streaming audit equals batch audit",
+      "ok": true,
+      "detail": "142 prefixes across 24 calls: streaming findings hashes match batch exactly.",
+      "checkedAt": "2026-12-06T10:47:16.192Z"
+    },
+    {
+      "id": "I9_NO_SILENT_DROP",
+      "name": "Queue overflow is explicit backpressure",
+      "ok": true,
+      "detail": "Bounded pool rejected overflow with QueueFullError; zero dropped work.",
+      "checkedAt": "2026-12-06T10:47:16.229Z"
+    },
+    {
+      "id": "I10_LATENCY_BUDGET",
+      "name": "Deterministic audit stays inside the latency budget",
+      "ok": true,
+      "detail": "p99 0.75ms is inside the 100ms per-call deterministic budget.",
+      "checkedAt": "2026-12-06T10:47:16.229Z"
+    }
+  ]
+}

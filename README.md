@@ -119,6 +119,8 @@ From `src/benchmarks/latest.json` on the recorded host (Node 24, Windows, 24 log
 
 The 100k/day requirement is ~1.16 calls/s average and ~14 calls/s at a 4× peak. The benchmark deliberately runs ~4,900× the daily average. The semantic tier is budgeted separately (default 2% risk sample); it is not needed to hit the throughput target.
 
+**10× empirical check:** `src/benchmarks/scale-1m.json` — 1,000,000 calls / 5,869,975 turns in 229.09s, **4,365.09 calls/s**, p99 **0.75ms**, 0 invariant failures. The sustained rate is lower than the 100k burst but still ~377M/day deterministic capacity on one process.
+
 ---
 
 ## The ten invariants

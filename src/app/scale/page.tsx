@@ -129,6 +129,14 @@ export default async function ScalePage() {
             </div>
           </div>
 
+          <div className="simple-notice">
+            <Gauge className="h-4 w-4" />
+            <span>
+              <strong>10× empirical artifact:</strong> 1,000,000 calls · 4,365 calls/s · p99
+              0.75 ms · 0 invariant failures (`src/benchmarks/scale-1m.json`).
+            </span>
+          </div>
+
           {stats ? (
             <section className="simple-process-section">
               <div className="simple-section-title">
