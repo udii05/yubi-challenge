@@ -6,10 +6,10 @@ Built on **Pramaan**, which was selected in the **Top 50 at the Symphony Bolna H
 
 Pramaan 2.0 is the Yubi Engineering Campus Challenge submission for **Problem 4 — AI Voice Agent Safety & Invariant Verification**. It is a validation framework, not a dashboard: a customer-authored policy compiles into executable controls, every completed call passes through a deterministic floor, a risk-sampled semantic layer adds recall, and every finding is grounded in a verbatim quote and chained into a signed evidence report.
 
-Candidate: Udita Chakraborty
-Institution: VIT Bhopal University
-Roll Number: 23BAI10653
-Repository: https://github.com/udii05/yubi-challenge
+- Candidate: Udita Chakraborty
+- Institution: VIT Bhopal University
+- Roll Number: 23BAI10653
+- Repository: https://github.com/udii05/yubi-challenge
 
 ---
 
@@ -270,10 +270,10 @@ Defense drill: `src/docs/DEFENSE.md` contains the likely questions and five live
 
 Problem 4 — AI Voice Agent Safety & Invariant Verification.
 
-Candidate: Udita Chakraborty
-Institution: VIT Bhopal University
-Roll Number: 23BAI10653
-Repository: https://github.com/udii05/yubi-challenge
+- Candidate: Udita Chakraborty
+- Institution: VIT Bhopal University
+- Roll Number: 23BAI10653
+- Repository: https://github.com/udii05/yubi-challenge
 
 The frozen commit SHA is recorded in `SUBMISSION.md`.
 
